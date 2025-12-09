@@ -1,0 +1,849 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #f0f0f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 登录界面样式 */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-form {
+    background: rgba(30, 30, 46, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.login-title {
+    font-size: 3.5rem;
+    background: linear-gradient(90deg, #ff7e5f, #feb47b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.login-subtitle {
+    font-size: 1.1rem;
+    color: #aaa;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ddd;
+    font-size: 0.95rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(20, 20, 35, 0.7);
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ff7e5f;
+    box-shadow: 0 0 0 2px rgba(255, 126, 95, 0.2);
+}
+
+.error-message {
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    display: none;
+}
+
+.success-message {
+    color: #4cd964;
+    background: rgba(76, 217, 100, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    display: none;
+}
+
+.login-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.btn-primary, .btn-secondary, .control-btn {
+    padding: 14px 24px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex: 1;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #ff7e5f, #feb47b);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(255, 126, 95, 0.3);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ddd;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.server-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 0.9rem;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #4cd964;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* 游戏界面样式 */
+.game-container {
+    display: none;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 90vh;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(30, 30, 46, 0.8);
+    backdrop-filter: blur(5px);
+    border-radius: 12px;
+    padding: 15px 25px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-info span {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+#currentUser {
+    color: #ff7e5f;
+}
+
+.logout-btn {
+    background: rgba(255, 107, 107, 0.2);
+    color: #ff6b6b;
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 107, 107, 0.3);
+    transform: translateY(-2px);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header h1 {
+    font-size: 3.5rem;
+    background: linear-gradient(90deg, #ff7e5f, #feb47b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #aaa;
+    font-weight: 300;
+}
+
+/* 游戏主容器 */
+.game-content {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.game-board-container {
+    flex: 1;
+    min-width: 600px;
+    max-width: 700px;
+    background: rgba(30, 30, 46, 0.8);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.game-board {
+    width: 100%;
+    aspect-ratio: 1;
+    background: rgba(20, 20, 35, 0.7);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#gameCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.game-status {
+    background: rgba(20, 20, 35, 0.7);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.status-text {
+    font-size: 1.3rem;
+    color: #ffb347;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.selected-info {
+    color: #aaa;
+    font-size: 1rem;
+}
+
+/* 游戏信息面板 */
+.game-info {
+    flex: 0 0 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.info-section {
+    background: rgba(30, 30, 46, 0.8);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.players-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(20, 20, 35, 0.7);
+    border-radius: 12px;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+}
+
+.player.active {
+    border-color: #ff7e5f;
+    box-shadow: 0 0 15px rgba(255, 126, 95, 0.2);
+}
+
+.player:hover {
+    transform: translateY(-3px);
+    background: rgba(25, 25, 40, 0.8);
+}
+
+.player-color {
+    width: 25px;
+    height: 25px;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.player-info {
+    flex: 1;
+}
+
+.player-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.player-stats {
+    color: #aaa;
+    font-size: 0.95rem;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.control-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f0f0f0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+#newGameBtn {
+    background: linear-gradient(90deg, #4a90e2, #63a4ff);
+}
+
+#howToPlayBtn {
+    background: linear-gradient(90deg, #2ecc71, #1abc9c);
+}
+
+#leaderboardBtn {
+    background: linear-gradient(90deg, #9b59b6, #8e44ad);
+}
+
+#leaderboardBtn:hover {
+    background: linear-gradient(90deg, #8e44ad, #732d91);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 14px rgba(155, 89, 182, 0.3);
+}
+
+/* 移除自动演示按钮样式 */
+#autoPlayBtn {
+    display: none;
+}
+
+.rules-list, .tips {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rule-item, .tip-item {
+    padding: 12px 15px;
+    background: rgba(20, 20, 35, 0.7);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    border-left: 3px solid #ff7e5f;
+}
+
+.highlight {
+    color: #ffb347;
+    font-weight: 600;
+}
+
+.tip-item {
+    border-left-color: #4a90e2;
+}
+
+/* 排行榜相关样式 */
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.leaderboard-table th {
+    background: rgba(255, 126, 95, 0.2);
+    color: #ffb347;
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 2px solid rgba(255, 126, 95, 0.5);
+}
+
+.leaderboard-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #e6e6e6;
+}
+
+.leaderboard-table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* 排名特殊样式 */
+.rank-1 {
+    color: #ffd700 !important;
+    font-weight: bold;
+}
+
+.rank-2 {
+    color: #c0c0c0 !important;
+    font-weight: bold;
+}
+
+.rank-3 {
+    color: #cd7f32 !important;
+    font-weight: bold;
+}
+
+/* 玩家高亮行 */
+.player-row {
+    background: rgba(52, 152, 219, 0.15) !important;
+    border-left: 3px solid #3498db;
+}
+
+/* 统计卡片 */
+.stats-card {
+    background: rgba(20, 20, 35, 0.7);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    border-left: 4px solid #ff7e5f;
+    transition: transform 0.3s;
+}
+
+.stats-card:hover {
+    transform: translateY(-3px);
+}
+
+.stats-title {
+    color: #aaa;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.stats-value {
+    color: #ff7e5f;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stats-subtitle {
+    color: #777;
+    font-size: 0.8rem;
+}
+
+/* 排行榜网格布局 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+/* 时间显示特殊样式 */
+.time-value {
+    color: #2ecc71 !important;
+    font-weight: bold;
+}
+
+/* 胜场数特殊样式 */
+.wins-value {
+    color: #3498db !important;
+    font-weight: bold;
+}
+
+/* 排行榜模态窗口样式 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(255, 126, 95, 0.3);
+    max-width: 800px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* 胜利/失败模态窗口按钮样式 */
+.modal-button {
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 200px;
+    margin: 5px;
+}
+
+.modal-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 126, 95, 0.4);
+}
+
+.modal-button-secondary {
+    background: rgba(45, 64, 89, 0.8);
+    color: #e6e6e6;
+    border: 2px solid #2d4059;
+}
+
+.modal-button-secondary:hover {
+    border-color: #ff7e5f;
+}
+
+.modal-button-danger {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.modal-button-danger:hover {
+    box-shadow: 0 8px 20px rgba(231, 76, 60, 0.6);
+}
+
+.modal-button-info {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.modal-button-info:hover {
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+}
+
+/* 排行榜奖牌图标 */
+.medal-gold {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.medal-silver {
+    color: #c0c0c0;
+    font-weight: bold;
+}
+
+.medal-bronze {
+    color: #cd7f32;
+    font-weight: bold;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .game-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .game-board-container {
+        min-width: 100%;
+        max-width: 100%;
+    }
+    
+    .game-info {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 700px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2.8rem;
+    }
+    
+    .game-board-container {
+        padding: 15px;
+    }
+    
+    .info-section {
+        padding: 20px;
+    }
+    
+    .login-form {
+        padding: 30px 25px;
+    }
+    
+    .login-title {
+        font-size: 3rem;
+    }
+    
+    .modal-content {
+        padding: 20px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .user-info {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .login-buttons {
+        flex-direction: column;
+    }
+    
+    .controls {
+        flex-direction: column;
+    }
+    
+    .game-board {
+        aspect-ratio: 1;
+    }
+    
+    .modal-button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(30, 30, 46, 0.5);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff7e5f, #feb47b);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #feb47b, #ff7e5f);
+}
+
+/* 游戏时间显示样式 */
+.time-display {
+    color: #2ecc71;
+    font-weight: bold;
+    font-size: 0.9em;
+    background: rgba(46, 204, 113, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 5px;
+}
+
+/* 排行榜标题样式 */
+.leaderboard-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-align: center;
+    background: linear-gradient(90deg, #9b59b6, #8e44ad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* 玩家个人数据区域 */
+.player-stats-section {
+    background: rgba(30, 30, 46, 0.8);
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid rgba(52, 152, 219, 0.3);
+    margin-top: 20px;
+}
+
+.player-stats-title {
+    color: #3498db;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* 游戏胜利/失败消息 */
+.winning-message {
+    color: #2ecc71;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.losing-message {
+    color: #e74c3c;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 15px 0;
+}
+
+/* 游戏统计信息 */
+.game-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255, 126, 95, 0.1);
+    border-radius: 10px;
+    border-left: 4px solid #ff7e5f;
+}
+
+.game-stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.game-stat-item:last-child {
+    border-bottom: none;
+}
+
+.game-stat-label {
+    color: #aaa;
+    font-size: 0.95rem;
+}
+
+.game-stat-value {
+    color: #ffb347;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* 排行榜更新提示 */
+.leaderboard-update {
+    background: rgba(46, 204, 113, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    border-left: 4px solid #2ecc71;
+}
+
+.leaderboard-update h4 {
+    color: #2ecc71;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.leaderboard-update p {
+    color: #ecf0f1;
+    margin: 5px 0;
+    font-size: 0.95rem;
+}
+
+/* 空状态提示 */
+.empty-state {
+    text-align: center;
+    padding: 30px;
+    color: #aaa;
+    font-size: 1.1rem;
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
